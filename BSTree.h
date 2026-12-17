@@ -8,8 +8,8 @@
 template <typename T>
 class BSTree {
 private:
-    int nelem;          // nº de elementos
-    BSNode<T>* root;    // raíz
+    int nelem;          
+    BSNode<T>* root;    
 
     // Busca e en el subárbol n
     BSNode<T>* search(BSNode<T>* n, T e) const {
@@ -23,7 +23,7 @@ private:
             return n;
     }
 
-    // Inserta e en el subárbol n y devuelve la nueva raíz del subárbol
+    
     BSNode<T>* insert(BSNode<T>* n, T e) {
         if (n == nullptr)
             return new BSNode<T>(e);
@@ -36,7 +36,7 @@ private:
         return n;
     }
 
-    // Recorrido inorden: izquierda, nodo, derecha
+    
     void print_inorder(std::ostream& out, BSNode<T>* n) const {
         if (n != nullptr) {
             print_inorder(out, n->left);
@@ -45,7 +45,7 @@ private:
         }
     }
 
-    // Máximo: el nodo más a la derecha
+    
     T max(BSNode<T>* n) const {
         if (n == nullptr)
             throw std::runtime_error("Element not found!");
@@ -54,7 +54,7 @@ private:
         return n->elem;
     }
 
-    // Elimina el máximo del subárbol n
+    
     BSNode<T>* remove_max(BSNode<T>* n) {
         if (n->right == nullptr) {
             BSNode<T>* l = n->left;
@@ -65,7 +65,7 @@ private:
         return n;
     }
 
-    // Elimina e del subárbol n
+   
     BSNode<T>* remove(BSNode<T>* n, T e) {
         if (n == nullptr)
             throw std::runtime_error("Element not found!");
@@ -88,7 +88,7 @@ private:
         return n;
     }
 
-    // Libera todos los nodos (postorden)
+   
     void delete_cascade(BSNode<T>* n) {
         if (n != nullptr) {
             delete_cascade(n->left);
@@ -121,7 +121,7 @@ public:
 
     void insert(T e) {
         root = insert(root, e);
-        nelem++;      // si hubo excepción no se llega aquí
+        nelem++;      
     }
 
     void remove(T e) {
