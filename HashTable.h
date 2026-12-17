@@ -11,11 +11,11 @@
 template <typename V>
 class HashTable : public Dict<V> {
 private:
-    int n;                               // nº de entradas
-    int max;                             // nº de cubetas
-    ListLinked<TableEntry<V>>* table;    // array de listas
+    int n;                              
+    int max;                             
+    ListLinked<TableEntry<V>>* table;    
 
-    // Suma de ASCII mod max
+
     int h(std::string key) {
         int sum = 0;
         for (size_t i = 0; i < key.size(); i++)
