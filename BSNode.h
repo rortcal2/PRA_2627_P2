@@ -6,9 +6,9 @@
 template <typename T>
 class BSNode {
 public:
-    T elem;              // elemento almacenado
-    BSNode<T>* left;     // hijo izquierdo
-    BSNode<T>* right;    // hijo derecho
+    T elem;              
+    BSNode<T>* left;     
+    BSNode<T>* right;    
 
     BSNode(T elem, BSNode<T>* left = nullptr, BSNode<T>* right = nullptr) {
         this->elem = elem;
@@ -16,7 +16,7 @@ public:
         this->right = right;
     }
 
-    // Basta con mostrar elem
+
     friend std::ostream& operator<<(std::ostream& out, const BSNode<T>& bsn) {
         out << bsn.elem;
         return out;
