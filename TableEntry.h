@@ -14,7 +14,7 @@ public:
     TableEntry(std::string key) : key(key), value() {}
     TableEntry(std::string key, V value) : key(key), value(value) {}
 
-    // Comparan SOLO por clave
+
     friend bool operator==(const TableEntry<V>& te1, const TableEntry<V>& te2) {
         return te1.key == te2.key;
     }
@@ -22,7 +22,7 @@ public:
         return te1.key != te2.key;
     }
 
-    // Parte 2 (para el ABB): orden lexicográfico de la clave
+    //orden lexicográfico de la clave
     friend bool operator<(const TableEntry<V>& te1, const TableEntry<V>& te2) {
         return te1.key < te2.key;
     }
